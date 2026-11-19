@@ -54,8 +54,8 @@ import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppText
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
-import com.upchiapas.mathenglishquest.utils.rememberSoundPlayer
-import com.upchiapas.mathenglishquest.utils.rememberTextToSpeechHelper
+import com.upchiapas.mathenglishquest.utils.audio.rememberSoundPlayer
+import com.upchiapas.mathenglishquest.utils.audio.rememberTextToSpeechHelper
 
 @Composable
 fun DictionaryScreen(

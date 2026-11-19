@@ -4,25 +4,25 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import com.google.firebase.Timestamp
-import com.upchiapas.mathenglishquest.data.local.SessionManager
-import com.upchiapas.mathenglishquest.data.local.dao.EvidenciaDao
-import com.upchiapas.mathenglishquest.data.local.dao.UsuarioDao
-import com.upchiapas.mathenglishquest.data.local.entity.Evidencia
-import com.upchiapas.mathenglishquest.data.remote.FirestoreDataSource
-import com.upchiapas.mathenglishquest.data.remote.StorageDataSource
-import com.upchiapas.mathenglishquest.data.remote.model.EvidenciaDoc
+import com.upchiapas.mathenglishquest.data.local.prefs.SessionManager
+import com.upchiapas.mathenglishquest.data.local.room.dao.EvidenciaDao
+import com.upchiapas.mathenglishquest.data.local.room.dao.UsuarioDao
+import com.upchiapas.mathenglishquest.data.local.room.entity.Evidencia
+import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
+import com.upchiapas.mathenglishquest.data.remote.firebase.StorageDataSource
+import com.upchiapas.mathenglishquest.data.remote.firebase.model.EvidenciaDoc
 import com.upchiapas.mathenglishquest.domain.dado.EvidenceSaver
 import com.upchiapas.mathenglishquest.domain.portfolio.EvidenceEntry
-import com.upchiapas.mathenglishquest.utils.EvidenceFiles
-import com.upchiapas.mathenglishquest.utils.ImageCompressor
+import com.upchiapas.mathenglishquest.utils.archivos.EvidenceFiles
+import com.upchiapas.mathenglishquest.utils.imagen.ImageCompressor
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import java.io.File
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Fotos del portafolio.

@@ -5,7 +5,7 @@ import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.TranslatorOptions
-import com.upchiapas.mathenglishquest.data.remote.awaitTask
+import com.upchiapas.mathenglishquest.data.remote.firebase.awaitTask
 import com.upchiapas.mathenglishquest.domain.dictionary.TextTranslator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex

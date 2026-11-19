@@ -104,10 +104,11 @@ para consultas.
 
 ```
 app/src/main/java/com/upchiapas/mathenglishquest/
-  data/remote/          Firebase: Auth, Firestore, Storage y los modelos *Doc
+  data/remote/firebase/ Firebase: Auth, Firestore, Storage y los modelos *Doc (model/)
   data/repository/      Reglas de negocio (Auth, Class, Evidence, Dado)
-  data/local/           Room: copia local que pinta la interfaz
+  data/local/room/      Room: copia local que pinta la interfaz
   di/AppContainer.kt    Inyección de dependencias a mano
 firebase/               Reglas de Firestore y Storage
 docs/                   Este documento y el esquema de datos
+diseno/                 Material de diseño que no se compila (iconos SVG, base visual)
 ```

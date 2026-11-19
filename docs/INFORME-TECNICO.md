@@ -141,9 +141,13 @@ Busca en una API real, traduce en el dispositivo y reproduce la pronunciación:
 ```
 com.upchiapas.mathenglishquest
 ├── data
-│   ├── local/          Room: base, DAO, entidades, migraciones, sesión
-│   ├── remote/         Firebase (Auth, Firestore, Storage) y Retrofit
-│   │   ├── dictionary/ DTOs, mapeo y cliente de la API
+│   ├── local/
+│   │   ├── room/       Base de datos, migraciones, dao/ y entity/
+│   │   ├── prefs/      Sesión e historial del diccionario (SharedPreferences)
+│   │   └── files/      Audios de pronunciación en la carpeta privada
+│   ├── remote/
+│   │   ├── firebase/   Auth, Firestore, Storage y los modelos *Doc (model/)
+│   │   ├── dictionary/ DTOs, mapeo y cliente de la API (Retrofit)
 │   │   └── translation/ Traducción con ML Kit
 │   ├── repository/     Implementación de los repositorios
 │   └── model/          Modelos de datos
@@ -155,7 +159,7 @@ com.upchiapas.mathenglishquest
 │   ├── components/     Componentes reutilizables
 │   └── theme/          Colores, tipografía y tema claro/oscuro
 ├── di/AppContainer     Inyección de dependencias manual
-└── utils/              Audio, voz, imágenes, archivos
+└── utils/              audio/ (sonido y voz), imagen/, archivos/
 ```
 
 ### 3.3 Flujo de una operación

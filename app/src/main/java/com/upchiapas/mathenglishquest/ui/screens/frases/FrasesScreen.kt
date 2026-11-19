@@ -48,9 +48,9 @@ import com.upchiapas.mathenglishquest.ui.components.ChunkyButton
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.theme.AppText
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
-import com.upchiapas.mathenglishquest.utils.getVoiceRecognizerIntent
-import com.upchiapas.mathenglishquest.utils.rememberTextToSpeechHelper
-import com.upchiapas.mathenglishquest.utils.rememberVoiceRecognizerLauncher
+import com.upchiapas.mathenglishquest.utils.audio.getVoiceRecognizerIntent
+import com.upchiapas.mathenglishquest.utils.audio.rememberTextToSpeechHelper
+import com.upchiapas.mathenglishquest.utils.audio.rememberVoiceRecognizerLauncher
 
 @Composable
 fun FrasesScreen(

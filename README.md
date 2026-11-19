@@ -64,10 +64,19 @@ a modelos propios. Las dependencias se entregan desde un contenedor central (`Ap
 app/src/main/java/com/upchiapas/mathenglishquest/
 ├── ui/           screens/ (una carpeta por módulo: Screen, ViewModel, UiState), components/, navigation/, theme/
 ├── domain/       reglas puras sin Android: dado, howto (procedimientos), dictionary, clase, portfolio
-├── data/         local/ (Room, SharedPreferences), remote/ (Firebase, Retrofit, ML Kit), repository/, model/, security/
+├── data/         local/ (room/, prefs/, files/), remote/ (firebase/, dictionary/, translation/), repository/, model/, security/
 ├── integration/  qr/ (generar y escanear QR)
 ├── di/           AppContainer (provisión de dependencias)
-└── utils/        sonido, voz, compresión de imágenes
+└── utils/        audio/ (sonido y voz), imagen/ (compresión y carga), archivos/ (evidencias)
+```
+
+Fuera de `app/` el repositorio se organiza así:
+
+```
+app/        código y recursos de la aplicación
+docs/       informe técnico, guía para el equipo, esquema de Firestore y evidencias
+firebase/   reglas de seguridad de Firestore y Storage
+diseno/     material de diseño que no se compila (iconos SVG y base visual inicial)
 ```
 
 **Ejemplo del flujo completo (Diccionario):**

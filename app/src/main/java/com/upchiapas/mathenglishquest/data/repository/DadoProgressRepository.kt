@@ -4,9 +4,9 @@ import android.content.Context
 import android.util.Log
 import com.upchiapas.mathenglishquest.data.model.DadoProgress
 import com.upchiapas.mathenglishquest.data.model.GameMode
-import com.upchiapas.mathenglishquest.data.remote.FirebaseAuthDataSource
-import com.upchiapas.mathenglishquest.data.remote.FirestoreDataSource
-import com.upchiapas.mathenglishquest.data.remote.model.ProgresoDoc
+import com.upchiapas.mathenglishquest.data.remote.firebase.FirebaseAuthDataSource
+import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
+import com.upchiapas.mathenglishquest.data.remote.firebase.model.ProgresoDoc
 import com.upchiapas.mathenglishquest.domain.dado.DadoProgressStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

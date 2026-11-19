@@ -1,8 +1,8 @@
 package com.upchiapas.mathenglishquest.data.repository
 
-import com.upchiapas.mathenglishquest.data.local.dao.UsuarioDao
-import com.upchiapas.mathenglishquest.data.local.entity.Usuario
-import com.upchiapas.mathenglishquest.data.remote.model.UsuarioDoc
+import com.upchiapas.mathenglishquest.data.local.room.dao.UsuarioDao
+import com.upchiapas.mathenglishquest.data.local.room.entity.Usuario
+import com.upchiapas.mathenglishquest.data.remote.firebase.model.UsuarioDoc
 
 /**
  * Copia en Room un perfil que viene de Firestore ("espejo").
