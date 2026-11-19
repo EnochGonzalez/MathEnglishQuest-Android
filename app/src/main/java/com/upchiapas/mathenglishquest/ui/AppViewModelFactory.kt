@@ -8,10 +8,10 @@ import androidx.lifecycle.ViewModelProvider
 import com.upchiapas.mathenglishquest.data.model.UserRole
 import com.upchiapas.mathenglishquest.data.repository.DadoProgressRepository
 import com.upchiapas.mathenglishquest.di.AppContainer
-import com.upchiapas.mathenglishquest.ui.screens.auth.LoginViewModel
+import com.upchiapas.mathenglishquest.ui.screens.auth.login.LoginViewModel
+import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterStudentViewModel
+import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterTeacherViewModel
 import com.upchiapas.mathenglishquest.ui.screens.clase.ClassViewModel
-import com.upchiapas.mathenglishquest.ui.screens.auth.RegisterStudentViewModel
-import com.upchiapas.mathenglishquest.ui.screens.auth.RegisterTeacherViewModel
 import com.upchiapas.mathenglishquest.ui.screens.dado.DadoViewModel
 import com.upchiapas.mathenglishquest.ui.screens.diccionario.DictionaryViewModel
 import com.upchiapas.mathenglishquest.ui.screens.home.HomeViewModel

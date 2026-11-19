@@ -41,7 +41,7 @@ import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.theme.AppText
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
-import com.upchiapas.mathenglishquest.utils.rememberTextToSpeechHelper
+import com.upchiapas.mathenglishquest.utils.audio.rememberTextToSpeechHelper
 
 @Composable
 fun NumerosScreen(

@@ -3,10 +3,10 @@ package com.upchiapas.mathenglishquest.ui.screens.splash
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -41,11 +41,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upchiapas.mathenglishquest.R
-import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.components.DiceLogo
+import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
+import com.upchiapas.mathenglishquest.utils.audio.rememberSoundPlayer
 import com.upchiapas.mathenglishquest.utils.rememberAppVersion
-import com.upchiapas.mathenglishquest.utils.rememberSoundPlayer
 
 private val Purple = Color(0xFF8B5CF6)
 private val PurpleLight = Color(0xFFC084FC)

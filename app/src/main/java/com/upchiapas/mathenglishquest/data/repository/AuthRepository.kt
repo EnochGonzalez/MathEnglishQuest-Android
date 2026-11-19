@@ -7,14 +7,14 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
-import com.upchiapas.mathenglishquest.data.local.SessionManager
-import com.upchiapas.mathenglishquest.data.local.dao.UsuarioDao
-import com.upchiapas.mathenglishquest.data.local.entity.Usuario
+import com.upchiapas.mathenglishquest.data.local.prefs.SessionManager
+import com.upchiapas.mathenglishquest.data.local.room.dao.UsuarioDao
+import com.upchiapas.mathenglishquest.data.local.room.entity.Usuario
 import com.upchiapas.mathenglishquest.data.model.UserRole
-import com.upchiapas.mathenglishquest.data.remote.FirebaseAuthDataSource
-import com.upchiapas.mathenglishquest.data.remote.FirestoreDataSource
-import com.upchiapas.mathenglishquest.data.remote.model.ClaseDoc
-import com.upchiapas.mathenglishquest.data.remote.model.UsuarioDoc
+import com.upchiapas.mathenglishquest.data.remote.firebase.FirebaseAuthDataSource
+import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
+import com.upchiapas.mathenglishquest.data.remote.firebase.model.ClaseDoc
+import com.upchiapas.mathenglishquest.data.remote.firebase.model.UsuarioDoc
 import kotlin.random.Random
 
 /** Usuario con sesión abierta, tal como lo necesita la interfaz. */

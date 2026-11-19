@@ -13,11 +13,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
-import com.upchiapas.mathenglishquest.utils.BitmapLoader
+import com.upchiapas.mathenglishquest.utils.imagen.BitmapLoader
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /** Cuántas veces se reintenta leer la foto mientras se descarga (≈24 s en total). */
 private const val RETRIES = 30
