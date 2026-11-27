@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.ui.screens.splash
 
+import com.upchiapas.mathenglishquest.ui.screens.splash.model.SplashDestination
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.data.repository.AuthRepository

@@ -1,5 +1,9 @@
 package com.upchiapas.mathenglishquest.data.remote.dictionary
 
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.DefinitionDto
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.EntryDto
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.MeaningDto
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.PhoneticDto
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

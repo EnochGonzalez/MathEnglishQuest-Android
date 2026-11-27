@@ -1,6 +1,7 @@
 package com.upchiapas.mathenglishquest.domain.clase
 
-import com.upchiapas.mathenglishquest.domain.portfolio.EvidenceEntry
+import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import kotlinx.coroutines.flow.Flow
 import java.io.File
 

@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.data.model.Difficulty
-import com.upchiapas.mathenglishquest.domain.portfolio.EvidenceEntry
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import com.upchiapas.mathenglishquest.domain.portfolio.PortfolioGrouping
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
 import com.upchiapas.mathenglishquest.ui.components.EvidenceImage

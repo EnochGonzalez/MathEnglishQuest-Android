@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.ui.screens.dado
 
+import com.upchiapas.mathenglishquest.ui.screens.dado.model.DadoDialog
+import com.upchiapas.mathenglishquest.ui.screens.dado.model.DadoNote
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.data.model.Difficulty
@@ -8,7 +10,7 @@ import com.upchiapas.mathenglishquest.data.model.ExerciseStep
 import com.upchiapas.mathenglishquest.data.model.GameMode
 import com.upchiapas.mathenglishquest.data.model.Operation
 import com.upchiapas.mathenglishquest.domain.dado.AnswerOptionsGenerator
-import com.upchiapas.mathenglishquest.domain.dado.DadoGameState
+import com.upchiapas.mathenglishquest.domain.dado.model.DadoGameState
 import com.upchiapas.mathenglishquest.domain.dado.DadoProgressStore
 import com.upchiapas.mathenglishquest.domain.dado.DadoRules
 import com.upchiapas.mathenglishquest.domain.dado.ExerciseGenerator

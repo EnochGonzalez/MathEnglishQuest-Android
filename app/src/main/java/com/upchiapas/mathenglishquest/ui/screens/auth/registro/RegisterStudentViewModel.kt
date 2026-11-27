@@ -2,36 +2,15 @@ package com.upchiapas.mathenglishquest.ui.screens.auth.registro
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.upchiapas.mathenglishquest.data.repository.AuthError
+import com.upchiapas.mathenglishquest.data.model.AuthResult
 import com.upchiapas.mathenglishquest.data.repository.AuthRepository
-import com.upchiapas.mathenglishquest.data.repository.AuthResult
 import com.upchiapas.mathenglishquest.integration.qr.ClassQrPayload
+import com.upchiapas.mathenglishquest.ui.screens.auth.registro.model.QrMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-/** Qué pasó con el último escaneo de QR, para avisárselo a la persona. */
-enum class QrMessage {
-    /** Se leyó el QR de una clase y el código ya está escrito. */
-    SCANNED,
-    /** El QR no era de una clase de la app. */
-    INVALID,
-    /** No se pudo abrir el lector de QR. */
-    FAILED
-}
-
-data class RegisterStudentUiState(
-    val name: String = "",
-    val email: String = "",
-    val password: String = "",
-    val classCode: String = "",
-    val isLoading: Boolean = false,
-    val error: AuthError? = null,
-    val isSuccess: Boolean = false,
-    val qrMessage: QrMessage? = null
-)
 
 class RegisterStudentViewModel(
     private val authRepository: AuthRepository

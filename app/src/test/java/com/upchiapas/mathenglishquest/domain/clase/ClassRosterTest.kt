@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.domain.clase
 
+import com.upchiapas.mathenglishquest.domain.clase.model.RosterOrder
+import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.Calendar

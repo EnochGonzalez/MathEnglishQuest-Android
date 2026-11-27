@@ -1,20 +1,9 @@
 package com.upchiapas.mathenglishquest.ui.screens.numeros
 
-import androidx.annotation.StringRes
-import com.upchiapas.mathenglishquest.R
+import com.upchiapas.mathenglishquest.ui.screens.numeros.model.NumberCategory
+import com.upchiapas.mathenglishquest.ui.screens.numeros.model.NumberItem
 
-data class NumberItem(
-    val number: Int,
-    val englishText: String
-)
-
-enum class NumberCategory(@StringRes val titleRes: Int) {
-    BASICOS(R.string.category_basicos),
-    DECENAS(R.string.category_decenas),
-    CENTENAS(R.string.category_centenas),
-    MILES(R.string.category_miles)
-}
-
+/** Estado de la pantalla de Números. */
 data class NumerosUiState(
     val selectedCategory: NumberCategory = NumberCategory.BASICOS,
     val selectedDecade: Int? = null,

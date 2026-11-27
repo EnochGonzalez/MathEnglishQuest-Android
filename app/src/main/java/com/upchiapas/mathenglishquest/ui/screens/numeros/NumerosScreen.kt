@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.ui.screens.numeros
 
+import com.upchiapas.mathenglishquest.ui.screens.numeros.model.NumberCategory
+import com.upchiapas.mathenglishquest.ui.screens.numeros.model.NumberItem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

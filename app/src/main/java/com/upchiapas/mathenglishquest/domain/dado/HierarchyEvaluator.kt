@@ -2,13 +2,7 @@ package com.upchiapas.mathenglishquest.domain.dado
 
 import com.upchiapas.mathenglishquest.data.model.ExerciseStep
 import com.upchiapas.mathenglishquest.data.model.Operation
-
-data class HierarchyResult(
-    val result: Double,
-    val steps: List<ExerciseStep>,
-    /** Operaciones finales: una resta que daría negativo se cambia por suma cuando no se permiten negativos. */
-    val operations: List<Operation>
-)
+import com.upchiapas.mathenglishquest.domain.dado.model.HierarchyResult
 
 fun applyOperation(a: Double, operation: Operation, b: Double): Double = when (operation) {
     Operation.SUMA -> a + b

@@ -1,8 +1,10 @@
 package com.upchiapas.mathenglishquest.data.remote.dictionary
 
-import com.upchiapas.mathenglishquest.domain.dictionary.WordDefinition
-import com.upchiapas.mathenglishquest.domain.dictionary.WordEntry
-import com.upchiapas.mathenglishquest.domain.dictionary.WordMeaning
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.EntryDto
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.MeaningDto
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordDefinition
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordMeaning
 
 /** Convierte lo que manda la API en lo que muestra la app: se queda con lo útil y lo ordena. */
 object DictionaryMapper {

@@ -1,28 +1,13 @@
 package com.upchiapas.mathenglishquest.ui.screens.dado
 
 import com.upchiapas.mathenglishquest.data.model.AnswerOption
-import com.upchiapas.mathenglishquest.data.model.Difficulty
 import com.upchiapas.mathenglishquest.data.model.ExerciseStep
 import com.upchiapas.mathenglishquest.data.model.GameMode
-import com.upchiapas.mathenglishquest.domain.dado.DadoGameState
-import com.upchiapas.mathenglishquest.domain.howto.HowToSolution
+import com.upchiapas.mathenglishquest.domain.dado.model.DadoGameState
+import com.upchiapas.mathenglishquest.ui.screens.dado.model.DadoDialog
+import com.upchiapas.mathenglishquest.ui.screens.dado.model.DadoNote
 
-/** Texto pequeño debajo de la ecuación. La pantalla decide las palabras exactas. */
-sealed interface DadoNote {
-    data object None : DadoNote
-    data object Hierarchy : DadoNote
-    data class ChainStep(val current: Int, val total: Int) : DadoNote
-    data class ChainDone(val finalResult: String) : DadoNote
-}
-
-/** Ventanas emergentes. */
-sealed interface DadoDialog {
-    data class RushWarning(val level: Difficulty, val effective: Difficulty) : DadoDialog
-    data class GameOver(val hadProgressedBeyondEasy: Boolean) : DadoDialog
-    /** El procedimiento de cada paso del ejercicio que se acaba de responder. */
-    data class HowTo(val solutions: List<HowToSolution>) : DadoDialog
-}
-
+/** Estado de la pantalla del módulo del Dado. */
 data class DadoUiState(
     val game: DadoGameState = DadoGameState(),
 

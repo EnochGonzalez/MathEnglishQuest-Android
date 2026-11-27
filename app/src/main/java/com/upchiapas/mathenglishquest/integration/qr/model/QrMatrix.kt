@@ -1,4 +1,4 @@
-package com.upchiapas.mathenglishquest.integration.qr
+package com.upchiapas.mathenglishquest.integration.qr.model
 
 /** Un QR ya calculado: una cuadrícula de [size] x [size] módulos, cada uno oscuro (true) o claro (false). */
 class QrMatrix(val size: Int, private val modules: BooleanArray) {

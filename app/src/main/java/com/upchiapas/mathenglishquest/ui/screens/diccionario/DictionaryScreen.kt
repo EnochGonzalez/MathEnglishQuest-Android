@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.ui.screens.diccionario
 
+import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.DictionaryStatus
+import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.TranslationStatus
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -46,8 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upchiapas.mathenglishquest.R
-import com.upchiapas.mathenglishquest.domain.dictionary.TranslatedEntry
-import com.upchiapas.mathenglishquest.domain.dictionary.WordEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.TranslatedEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
 import com.upchiapas.mathenglishquest.ui.components.ChunkyButton
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle

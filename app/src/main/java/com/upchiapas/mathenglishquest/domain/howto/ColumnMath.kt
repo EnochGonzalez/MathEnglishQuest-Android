@@ -1,5 +1,9 @@
 package com.upchiapas.mathenglishquest.domain.howto
 
+import com.upchiapas.mathenglishquest.domain.howto.model.DivisionRow
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToBlock
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToTextStyle
+import com.upchiapas.mathenglishquest.domain.howto.model.TableRow
 import java.math.BigDecimal
 
 /**

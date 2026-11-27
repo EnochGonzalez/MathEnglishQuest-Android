@@ -3,20 +3,13 @@ package com.upchiapas.mathenglishquest.ui.screens.portfolio
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.domain.clase.ClassDataSource
-import com.upchiapas.mathenglishquest.domain.portfolio.EvidenceEntry
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.io.File
-
-data class StudentPortfolioUiState(
-    val studentName: String? = null,
-    /** true si ese estudiante no es de la clase del maestro con la sesión abierta. */
-    val accessDenied: Boolean = false,
-    val portfolio: PortfolioUiState = PortfolioUiState()
-)
 
 /** El maestro mira (sin poder cambiar nada) el portafolio de uno de sus estudiantes. */
 class StudentPortfolioViewModel(
@@ -40,7 +33,7 @@ class StudentPortfolioViewModel(
                 return@launch
             }
             combine(classData.observeStudentEvidence(studentId), difficultyFilter) { list, filter ->
-                buildPortfolioState(list, filter)
+                PortfolioUiState.from(list, filter)
             }.collect { portfolio ->
                 _uiState.value = StudentPortfolioUiState(studentName = name, portfolio = portfolio)
             }

@@ -1,4 +1,4 @@
-package com.upchiapas.mathenglishquest.data.local.room.dao
+package com.upchiapas.mathenglishquest.data.local.room.model
 
 /** Fila del resumen de un estudiante: cuántas evidencias ha subido y cuándo fue la última. */
 data class ResumenEstudiante(

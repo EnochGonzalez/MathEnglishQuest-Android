@@ -47,8 +47,8 @@ import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.integration.qr.ClassQrPayload
 import com.upchiapas.mathenglishquest.integration.qr.QrCodeView
 import com.upchiapas.mathenglishquest.domain.clase.ClassRoster
-import com.upchiapas.mathenglishquest.domain.clase.RosterOrder
-import com.upchiapas.mathenglishquest.domain.clase.StudentSummary
+import com.upchiapas.mathenglishquest.domain.clase.model.RosterOrder
+import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory

@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.domain.portfolio
 
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.Calendar

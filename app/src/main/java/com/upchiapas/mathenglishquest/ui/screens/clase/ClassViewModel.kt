@@ -4,26 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.domain.clase.ClassDataSource
 import com.upchiapas.mathenglishquest.domain.clase.ClassRoster
-import com.upchiapas.mathenglishquest.domain.clase.RosterOrder
-import com.upchiapas.mathenglishquest.domain.clase.StudentSummary
+import com.upchiapas.mathenglishquest.domain.clase.model.RosterOrder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class ClassUiState(
-    /** null = quien entró no es maestro, o todavía no se sabe (mira [isLoading]). */
-    val classCode: String? = null,
-    /** Estudiantes ya buscados y ordenados. */
-    val students: List<StudentSummary> = emptyList(),
-    /** Total de estudiantes de la clase, sin filtrar. */
-    val totalStudents: Int = 0,
-    val query: String = "",
-    val order: RosterOrder = RosterOrder.NOMBRE,
-    val isLoading: Boolean = true
-)
 
 class ClassViewModel(
     private val classData: ClassDataSource

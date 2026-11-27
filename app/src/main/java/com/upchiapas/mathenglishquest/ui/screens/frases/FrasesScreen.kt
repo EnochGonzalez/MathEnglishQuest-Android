@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.ui.screens.frases
 
+import com.upchiapas.mathenglishquest.ui.screens.frases.model.FrasesMode
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

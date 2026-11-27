@@ -45,7 +45,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.upchiapas.mathenglishquest.R
-import com.upchiapas.mathenglishquest.data.repository.AuthError
+import com.upchiapas.mathenglishquest.data.model.AuthError
 import com.upchiapas.mathenglishquest.ui.components.ChunkyButton
 import com.upchiapas.mathenglishquest.ui.theme.AppText
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme

@@ -5,14 +5,12 @@ import com.upchiapas.mathenglishquest.data.model.Operation
 import com.upchiapas.mathenglishquest.domain.dado.NumberFormatter
 import com.upchiapas.mathenglishquest.domain.dado.applyOperation
 import com.upchiapas.mathenglishquest.domain.dado.round2
+import com.upchiapas.mathenglishquest.domain.howto.model.CustomSolveResult
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToBlock
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToSolution
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToTextStyle
 import java.math.BigDecimal
 import kotlin.math.max
-
-/** Resultado de la calculadora "¿Quieres resolver otra operación?". */
-sealed interface CustomSolveResult {
-    data class Success(val solution: HowToSolution) : CustomSolveResult
-    data class Failure(val message: String) : CustomSolveResult
-}
 
 /**
  * Convierte un paso (a, operación, b) en su procedimiento paso a paso.

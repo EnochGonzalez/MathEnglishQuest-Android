@@ -16,7 +16,6 @@ import com.upchiapas.mathenglishquest.ui.screens.dado.DadoViewModel
 import com.upchiapas.mathenglishquest.ui.screens.diccionario.DictionaryViewModel
 import com.upchiapas.mathenglishquest.ui.screens.home.HomeViewModel
 import com.upchiapas.mathenglishquest.ui.screens.portfolio.PortfolioViewModel
-import com.upchiapas.mathenglishquest.ui.screens.portfolio.StudentPortfolioViewModel
 import com.upchiapas.mathenglishquest.ui.screens.splash.SplashViewModel
 
 /** Crea los ViewModels que necesitan repositorios (los que no, se crean con viewModel() normal). */
@@ -58,20 +57,4 @@ class AppViewModelFactory(private val container: AppContainer) : ViewModelProvid
 fun rememberAppViewModelFactory(): AppViewModelFactory {
     val context = LocalContext.current.applicationContext
     return remember { AppViewModelFactory(AppContainer.getInstance(context)) }
-}
-
-/** El portafolio de un estudiante necesita saber de cuál: por eso tiene su propia fábrica. */
-class StudentPortfolioViewModelFactory(
-    private val container: AppContainer,
-    private val studentId: Int
-) : ViewModelProvider.Factory {
-    @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T =
-        StudentPortfolioViewModel(studentId, container.classRepository) as T
-}
-
-@Composable
-fun rememberStudentPortfolioViewModelFactory(studentId: Int): StudentPortfolioViewModelFactory {
-    val context = LocalContext.current.applicationContext
-    return remember(studentId) { StudentPortfolioViewModelFactory(AppContainer.getInstance(context), studentId) }
 }

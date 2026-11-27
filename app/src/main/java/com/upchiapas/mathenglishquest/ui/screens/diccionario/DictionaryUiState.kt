@@ -1,29 +1,11 @@
 package com.upchiapas.mathenglishquest.ui.screens.diccionario
 
-import com.upchiapas.mathenglishquest.domain.dictionary.TranslatedEntry
-import com.upchiapas.mathenglishquest.domain.dictionary.WordEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.TranslatedEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
+import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.DictionaryStatus
+import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.TranslationStatus
 
-enum class DictionaryStatus {
-    /** Todavía no se ha buscado nada. */
-    IDLE,
-    LOADING,
-    SUCCESS,
-    NOT_FOUND,
-    /** Lo escrito no parece una palabra en inglés. */
-    INVALID,
-    NO_CONNECTION,
-    SERVER_ERROR
-}
-
-/** Cómo va la traducción al español de la palabra que se muestra. */
-enum class TranslationStatus {
-    IDLE,
-    LOADING,
-    DONE,
-    /** No se pudo traducir (por ejemplo, sin internet la primera vez, cuando todavía falta bajar el idioma). */
-    UNAVAILABLE
-}
-
+/** Estado de la pantalla del Diccionario. */
 data class DictionaryUiState(
     val query: String = "",
     val status: DictionaryStatus = DictionaryStatus.IDLE,

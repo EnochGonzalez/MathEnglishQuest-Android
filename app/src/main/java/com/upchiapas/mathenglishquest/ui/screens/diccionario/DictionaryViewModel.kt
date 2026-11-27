@@ -1,10 +1,12 @@
 package com.upchiapas.mathenglishquest.ui.screens.diccionario
 
+import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.DictionaryStatus
+import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.TranslationStatus
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.data.repository.DictionaryRepository
-import com.upchiapas.mathenglishquest.domain.dictionary.LookupResult
-import com.upchiapas.mathenglishquest.domain.dictionary.WordEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.LookupResult
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

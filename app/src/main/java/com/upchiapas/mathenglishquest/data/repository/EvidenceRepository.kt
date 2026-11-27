@@ -12,7 +12,7 @@ import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.StorageDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.model.EvidenciaDoc
 import com.upchiapas.mathenglishquest.domain.dado.EvidenceSaver
-import com.upchiapas.mathenglishquest.domain.portfolio.EvidenceEntry
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import com.upchiapas.mathenglishquest.utils.archivos.EvidenceFiles
 import com.upchiapas.mathenglishquest.utils.imagen.ImageCompressor
 import java.io.File

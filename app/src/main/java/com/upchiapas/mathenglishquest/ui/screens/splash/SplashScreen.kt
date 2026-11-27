@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.ui.screens.splash
 
+import com.upchiapas.mathenglishquest.ui.screens.splash.model.SplashDestination
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode

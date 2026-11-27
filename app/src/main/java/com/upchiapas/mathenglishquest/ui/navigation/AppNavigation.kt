@@ -36,7 +36,7 @@ import com.upchiapas.mathenglishquest.ui.screens.home.HomeScreen
 import com.upchiapas.mathenglishquest.ui.screens.numeros.NumerosScreen
 import com.upchiapas.mathenglishquest.ui.screens.portfolio.PortfolioScreen
 import com.upchiapas.mathenglishquest.ui.screens.portfolio.StudentPortfolioScreen
-import com.upchiapas.mathenglishquest.ui.screens.splash.SplashDestination
+import com.upchiapas.mathenglishquest.ui.screens.splash.model.SplashDestination
 import com.upchiapas.mathenglishquest.ui.screens.splash.SplashScreen
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
 

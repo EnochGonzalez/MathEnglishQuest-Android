@@ -1,6 +1,6 @@
 # Math & English Quest
 
-**Versión 26.1.2** · Aplicación Android educativa para niños que combina **matemáticas** y **vocabulario en inglés**,
+**Versión 26.1.3** (`versionCode = 260103`) · Aplicación Android educativa para niños que combina **matemáticas** y **vocabulario en inglés**,
 con un panel para el maestro. Desarrollada en **Kotlin**, **Jetpack Compose** y arquitectura **MVVM**.
 
 > Proyecto integrador de *Desarrollo de Aplicaciones Móviles* — Universidad Politécnica del Estado de Chiapas.
@@ -62,10 +62,10 @@ a modelos propios. Las dependencias se entregan desde un contenedor central (`Ap
 
 ```
 app/src/main/java/com/upchiapas/mathenglishquest/
-├── ui/           screens/ (una carpeta por módulo: Screen, ViewModel, UiState), components/, navigation/, theme/
-├── domain/       reglas puras sin Android: dado, howto (procedimientos), dictionary, clase, portfolio
-├── data/         local/ (room/, prefs/, files/), remote/ (firebase/, dictionary/, translation/), repository/, model/, security/
-├── integration/  qr/ (generar y escanear QR)
+├── ui/           MainViewModel + MainUiState, factories, screens/ (una carpeta por módulo: Screen, ViewModel, UiState y model/), components/, navigation/, theme/
+├── domain/       reglas puras sin Android: dado/, howto/, dictionary/, clase/, portfolio/ (cada una con su subcarpeta model/ y un tipo por archivo)
+├── data/         local/ (room/ con dao/, entity/, model/; prefs/; files/), remote/ (firebase/model/, dictionary/model/, translation/), repository/, model/, security/
+├── integration/  qr/ (generar y escanear QR, con model/)
 ├── di/           AppContainer (provisión de dependencias)
 └── utils/        audio/ (sonido y voz), imagen/ (compresión y carga), archivos/ (evidencias)
 ```
@@ -97,6 +97,22 @@ y **Google Play Services**, e internet.
 
 **APK instalable:** en la sección [Releases](../../releases) o en `app/build/outputs/apk/debug/app-debug.apk` (`./gradlew assembleDebug`).
 
+### Compilación firmada para Google Play Store (Release / AAB)
+
+1. Copia `keystore.properties.example` como `keystore.properties` en la raíz del proyecto (este archivo y los `.jks`/`.keystore` están en `.gitignore` y **nunca** se suben a Git).
+2. Coloca tu llave `.jks` en la ruta indicada en `storeFile` (por ejemplo `keystore/mathenglishquest-release.jks`).
+3. Genera los artefactos firmados con optimización R8/ProGuard (`app/proguard-rules.pro`):
+
+```bash
+# Android App Bundle (.aab) requerido por Google Play Store
+./gradlew bundleRelease
+
+# APK firmado de release
+./gradlew assembleRelease
+```
+
+Los artefactos quedan en `app/build/outputs/bundle/release/app-release.aab` y `app/build/outputs/apk/release/app-release.apk`.
+
 Antes de usar Firebase, publica las reglas de `firebase/firestore.rules` y `firebase/storage.rules` en la consola.
 Más detalles en [`docs/EMPEZAR.md`](docs/EMPEZAR.md).
 
@@ -120,7 +136,7 @@ Se sigue la *Política de gestión de repositorios y control de versiones en Git
 - `develop`: código funcional integrado. De aquí salen las versiones.
 - `feature/*`: cada cambio, que entra a `develop` mediante Pull Request.
 
-Las versiones usan el formato `AA.M.m` (año, cambio mayor, cambio menor), por ejemplo `26.1.2`, y se publican como *releases* de GitHub.
+Las versiones usan el formato `AA.M.m` (año, cambio mayor, cambio menor), por ejemplo `26.1.3` con `versionCode = 260103` (entero estrictamente incremental requerido por Google Play Store), y se publican como *releases* de GitHub.
 
 ## Equipo
 

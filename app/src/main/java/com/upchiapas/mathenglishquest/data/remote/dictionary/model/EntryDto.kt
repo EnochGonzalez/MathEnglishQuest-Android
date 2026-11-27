@@ -1,4 +1,4 @@
-package com.upchiapas.mathenglishquest.data.remote.dictionary
+package com.upchiapas.mathenglishquest.data.remote.dictionary.model
 
 /**
  * Forma de la respuesta de https://api.dictionaryapi.dev (Free Dictionary API).
@@ -10,19 +10,4 @@ data class EntryDto(
     val phonetic: String? = null,
     val phonetics: List<PhoneticDto>? = null,
     val meanings: List<MeaningDto>? = null
-)
-
-data class PhoneticDto(
-    val text: String? = null,
-    val audio: String? = null
-)
-
-data class MeaningDto(
-    val partOfSpeech: String? = null,
-    val definitions: List<DefinitionDto>? = null
-)
-
-data class DefinitionDto(
-    val definition: String? = null,
-    val example: String? = null
 )

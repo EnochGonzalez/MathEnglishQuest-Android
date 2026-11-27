@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.ui.screens.auth.registro
 
+import com.upchiapas.mathenglishquest.ui.screens.auth.registro.model.QrMessage
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -14,7 +15,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upchiapas.mathenglishquest.R
-import com.upchiapas.mathenglishquest.integration.qr.QrScanOutcome
+import com.upchiapas.mathenglishquest.integration.qr.model.QrScanOutcome
 import com.upchiapas.mathenglishquest.integration.qr.rememberClassQrScanner
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.screens.auth.components.AuthErrorText

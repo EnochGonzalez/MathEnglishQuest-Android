@@ -10,40 +10,15 @@ import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 import com.upchiapas.mathenglishquest.data.local.prefs.SessionManager
 import com.upchiapas.mathenglishquest.data.local.room.dao.UsuarioDao
 import com.upchiapas.mathenglishquest.data.local.room.entity.Usuario
+import com.upchiapas.mathenglishquest.data.model.AuthError
+import com.upchiapas.mathenglishquest.data.model.AuthResult
+import com.upchiapas.mathenglishquest.data.model.SessionUser
 import com.upchiapas.mathenglishquest.data.model.UserRole
 import com.upchiapas.mathenglishquest.data.remote.firebase.FirebaseAuthDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.model.ClaseDoc
 import com.upchiapas.mathenglishquest.data.remote.firebase.model.UsuarioDoc
 import kotlin.random.Random
-
-/** Usuario con sesión abierta, tal como lo necesita la interfaz. */
-data class SessionUser(
-    val name: String,
-    val role: UserRole,
-    val email: String?,
-    val classCode: String?
-) {
-    val firstName: String get() = name.trim().substringBefore(' ')
-}
-
-/** Motivos por los que puede fallar entrar o registrarse. La pantalla decide el texto. */
-enum class AuthError {
-    CAMPOS_VACIOS,
-    NOMBRE_INCOMPLETO,
-    CORREO_INVALIDO,
-    PASSWORD_CORTA,
-    CORREO_EXISTENTE,
-    CODIGO_INEXISTENTE,
-    CREDENCIALES_INCORRECTAS,
-    SIN_CONEXION,
-    DESCONOCIDO
-}
-
-sealed interface AuthResult {
-    data class Success(val user: SessionUser) : AuthResult
-    data class Failure(val error: AuthError) : AuthResult
-}
 
 /**
  * Entrar y registrarse.

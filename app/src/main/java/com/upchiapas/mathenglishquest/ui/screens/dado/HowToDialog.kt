@@ -41,9 +41,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.upchiapas.mathenglishquest.R
-import com.upchiapas.mathenglishquest.domain.howto.CustomSolveResult
+import com.upchiapas.mathenglishquest.domain.howto.model.CustomSolveResult
 import com.upchiapas.mathenglishquest.domain.howto.HowToBuilder
-import com.upchiapas.mathenglishquest.domain.howto.HowToSolution
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToSolution
 import com.upchiapas.mathenglishquest.ui.components.HowToBlocksView
 import com.upchiapas.mathenglishquest.ui.components.ModalDialog
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle

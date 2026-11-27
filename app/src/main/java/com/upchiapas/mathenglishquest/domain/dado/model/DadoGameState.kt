@@ -1,8 +1,9 @@
-package com.upchiapas.mathenglishquest.domain.dado
+package com.upchiapas.mathenglishquest.domain.dado.model
 
 import com.upchiapas.mathenglishquest.data.model.DadoProgress
 import com.upchiapas.mathenglishquest.data.model.Difficulty
 import com.upchiapas.mathenglishquest.data.model.GameMode
+import com.upchiapas.mathenglishquest.domain.dado.DadoRules
 
 /**
  * Estado de las reglas del juego: vidas, racha, niveles desbloqueados, modo y dificultad.

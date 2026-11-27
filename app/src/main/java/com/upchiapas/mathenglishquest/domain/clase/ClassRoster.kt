@@ -1,24 +1,11 @@
 package com.upchiapas.mathenglishquest.domain.clase
 
+import com.upchiapas.mathenglishquest.domain.clase.model.RosterOrder
+import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
 import com.upchiapas.mathenglishquest.domain.portfolio.PortfolioGrouping
 import java.text.Normalizer
 import java.util.Locale
 import java.util.TimeZone
-
-/** Un estudiante vinculado a la clase, con su resumen de actividad. */
-data class StudentSummary(
-    val id: Int,
-    val name: String,
-    val email: String,
-    val evidenceCount: Int,
-    /** Momento de su última evidencia; null si todavía no ha subido ninguna. */
-    val lastActivityMillis: Long?
-)
-
-enum class RosterOrder(val label: String) {
-    NOMBRE("A-Z"),
-    ACTIVIDAD("Más reciente")
-}
 
 /** Buscar, ordenar y describir la lista de estudiantes de una clase. Sin nada de Android. */
 object ClassRoster {

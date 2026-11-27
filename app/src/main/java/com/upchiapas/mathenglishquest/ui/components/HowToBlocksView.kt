@@ -22,9 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.upchiapas.mathenglishquest.domain.howto.HowToBlock
-import com.upchiapas.mathenglishquest.domain.howto.HowToTextStyle
-import com.upchiapas.mathenglishquest.domain.howto.TableRow
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToBlock
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToTextStyle
+import com.upchiapas.mathenglishquest.domain.howto.model.TableRow
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
 
 private val CELL_WIDTH = 26.dp

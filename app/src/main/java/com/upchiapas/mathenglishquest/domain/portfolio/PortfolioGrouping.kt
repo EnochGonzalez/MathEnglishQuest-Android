@@ -1,26 +1,11 @@
 package com.upchiapas.mathenglishquest.domain.portfolio
 
+import com.upchiapas.mathenglishquest.domain.portfolio.model.DayGroup
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
-
-/** Una evidencia del portafolio. [imageFileName] es relativo a la carpeta privada de la app. */
-data class EvidenceEntry(
-    val id: Int,
-    val imageFileName: String,
-    val dateMillis: Long,
-    val difficulty: String,
-    val categories: List<String>,
-    /** El ejercicio tal como lo vio el estudiante (por ejemplo "3 + (4 × 2)"). Vacío en fotos antiguas. */
-    val exercise: String = ""
-)
-
-/** Evidencias de un mismo día. [dayStartMillis] es la medianoche de ese día. */
-data class DayGroup(
-    val dayStartMillis: Long,
-    val entries: List<EvidenceEntry>
-)
 
 object PortfolioGrouping {
 

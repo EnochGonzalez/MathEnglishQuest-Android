@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.integration.qr
 
+import com.upchiapas.mathenglishquest.integration.qr.model.QrMatrix
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter

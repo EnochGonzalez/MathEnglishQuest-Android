@@ -15,3 +15,11 @@
 local.properties
 # Credenciales de Firebase: cada quien descarga la suya de la consola
 app/google-services.json
+
+# Llave y credenciales de firmado para Google Play Store (NUNCA versionar)
+*.jks
+*.keystore
+keystore/
+keystore.properties
+app/release/
+*.aab

@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.data.local.room.dao
 
+import com.upchiapas.mathenglishquest.data.local.room.model.ResumenEstudiante
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query

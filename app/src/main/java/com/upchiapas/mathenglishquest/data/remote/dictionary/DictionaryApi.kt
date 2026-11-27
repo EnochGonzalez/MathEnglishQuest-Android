@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.data.remote.dictionary
 
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.EntryDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 

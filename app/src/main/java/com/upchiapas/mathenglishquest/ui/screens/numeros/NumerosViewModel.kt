@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.ui.screens.numeros
 
+import com.upchiapas.mathenglishquest.ui.screens.numeros.model.NumberCategory
+import com.upchiapas.mathenglishquest.ui.screens.numeros.model.NumberItem
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

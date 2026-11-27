@@ -1,5 +1,10 @@
 package com.upchiapas.mathenglishquest.domain.howto
 
+import com.upchiapas.mathenglishquest.domain.howto.model.CustomSolveResult
+import com.upchiapas.mathenglishquest.domain.howto.model.DivisionRow
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToBlock
+import com.upchiapas.mathenglishquest.domain.howto.model.HowToTextStyle
+import com.upchiapas.mathenglishquest.domain.howto.model.TableRow
 import com.upchiapas.mathenglishquest.data.model.ExerciseStep
 import com.upchiapas.mathenglishquest.data.model.Operation
 import org.junit.Assert.assertEquals

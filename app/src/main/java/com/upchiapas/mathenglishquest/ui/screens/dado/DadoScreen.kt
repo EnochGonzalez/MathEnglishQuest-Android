@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.ui.screens.dado
 
+import com.upchiapas.mathenglishquest.ui.screens.dado.model.DadoDialog
+import com.upchiapas.mathenglishquest.ui.screens.dado.model.DadoNote
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult

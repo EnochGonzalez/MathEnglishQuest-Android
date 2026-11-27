@@ -1,24 +1,10 @@
 package com.upchiapas.mathenglishquest.ui.screens.frases
 
-import androidx.annotation.StringRes
-import com.upchiapas.mathenglishquest.R
+import com.upchiapas.mathenglishquest.ui.screens.frases.model.FrasesMode
+import com.upchiapas.mathenglishquest.ui.screens.frases.model.FrasesQuestion
 import com.upchiapas.mathenglishquest.ui.util.UiText
 
-enum class FrasesMode(@StringRes val titleRes: Int) {
-    SOLO_LETRAS(R.string.frases_mode_sololetras),
-    NUMEROS_Y_LETRAS(R.string.frases_mode_numerosyletras),
-    TODO_EN_INGLES(R.string.frases_mode_todoeningles)
-}
-
-data class FrasesQuestion(
-    val num1: Int,
-    val num2: Int,
-    val isAddition: Boolean,
-    val options: List<String>
-) {
-    val result: Int = if (isAddition) num1 + num2 else num1 - num2
-}
-
+/** Estado de la pantalla de Frases. */
 data class FrasesUiState(
     val activeMode: FrasesMode = FrasesMode.SOLO_LETRAS,
     val currentQuestion: FrasesQuestion? = null,

@@ -3,8 +3,8 @@ package com.upchiapas.mathenglishquest.data.local.prefs
 import android.content.Context
 import com.google.gson.Gson
 import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryLocalStore
-import com.upchiapas.mathenglishquest.domain.dictionary.TranslatedEntry
-import com.upchiapas.mathenglishquest.domain.dictionary.WordEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.TranslatedEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
 
 /**
  * Guarda en el celular (SharedPreferences) el historial de palabras y la última respuesta de cada una,

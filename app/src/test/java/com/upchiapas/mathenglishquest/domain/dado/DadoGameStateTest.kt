@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.domain.dado
 
+import com.upchiapas.mathenglishquest.domain.dado.model.DadoGameState
 import com.upchiapas.mathenglishquest.data.model.Difficulty
 import com.upchiapas.mathenglishquest.data.model.GameMode
 import org.junit.Assert.assertEquals

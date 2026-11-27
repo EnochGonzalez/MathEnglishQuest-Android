@@ -6,8 +6,8 @@ import com.upchiapas.mathenglishquest.data.local.room.dao.UsuarioDao
 import com.upchiapas.mathenglishquest.data.model.UserRole
 import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
 import com.upchiapas.mathenglishquest.domain.clase.ClassDataSource
-import com.upchiapas.mathenglishquest.domain.clase.StudentSummary
-import com.upchiapas.mathenglishquest.domain.portfolio.EvidenceEntry
+import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
+import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope

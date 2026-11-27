@@ -1,5 +1,7 @@
 package com.upchiapas.mathenglishquest.ui.screens.frases
 
+import com.upchiapas.mathenglishquest.ui.screens.frases.model.FrasesMode
+import com.upchiapas.mathenglishquest.ui.screens.frases.model.FrasesQuestion
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.R

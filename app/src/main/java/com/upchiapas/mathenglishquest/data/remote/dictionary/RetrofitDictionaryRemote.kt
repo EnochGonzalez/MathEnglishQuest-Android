@@ -2,7 +2,7 @@ package com.upchiapas.mathenglishquest.data.remote.dictionary
 
 import android.util.Log
 import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryRemote
-import com.upchiapas.mathenglishquest.domain.dictionary.RemoteLookup
+import com.upchiapas.mathenglishquest.domain.dictionary.model.RemoteLookup
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 import java.io.IOException

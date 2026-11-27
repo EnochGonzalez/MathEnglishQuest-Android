@@ -2,22 +2,13 @@ package com.upchiapas.mathenglishquest.ui.screens.auth.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.upchiapas.mathenglishquest.data.repository.AuthError
+import com.upchiapas.mathenglishquest.data.model.AuthResult
 import com.upchiapas.mathenglishquest.data.repository.AuthRepository
-import com.upchiapas.mathenglishquest.data.repository.AuthResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class LoginUiState(
-    val email: String = "",
-    val password: String = "",
-    val isLoading: Boolean = false,
-    val error: AuthError? = null,
-    val isSuccess: Boolean = false
-)
 
 class LoginViewModel(
     private val authRepository: AuthRepository

@@ -9,10 +9,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-data class MainUiState(
-    val role: UserRole = UserRole.INVITADO
-)
-
 /** Sabe quién tiene la sesión abierta para que la barra inferior muestre los íconos que le tocan. */
 class MainViewModel(
     private val authRepository: AuthRepository

@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.ui.screens.auth.registro
 
+import com.upchiapas.mathenglishquest.ui.screens.auth.registro.model.QrMessage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

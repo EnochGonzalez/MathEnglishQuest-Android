@@ -1,6 +1,9 @@
 package com.upchiapas.mathenglishquest.data.remote.dictionary
 
-import com.upchiapas.mathenglishquest.domain.dictionary.RemoteLookup
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.DefinitionDto
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.EntryDto
+import com.upchiapas.mathenglishquest.data.remote.dictionary.model.MeaningDto
+import com.upchiapas.mathenglishquest.domain.dictionary.model.RemoteLookup
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import okhttp3.ResponseBody.Companion.toResponseBody

@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.integration.qr
 
+import com.upchiapas.mathenglishquest.integration.qr.model.QrMatrix
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

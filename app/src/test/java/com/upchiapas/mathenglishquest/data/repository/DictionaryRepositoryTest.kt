@@ -2,14 +2,14 @@ package com.upchiapas.mathenglishquest.data.repository
 
 import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryLocalStore
 import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryRemote
-import com.upchiapas.mathenglishquest.domain.dictionary.LookupResult
+import com.upchiapas.mathenglishquest.domain.dictionary.model.LookupResult
 import com.upchiapas.mathenglishquest.domain.dictionary.PronunciationCache
-import com.upchiapas.mathenglishquest.domain.dictionary.RemoteLookup
+import com.upchiapas.mathenglishquest.domain.dictionary.model.RemoteLookup
 import com.upchiapas.mathenglishquest.domain.dictionary.TextTranslator
-import com.upchiapas.mathenglishquest.domain.dictionary.TranslatedEntry
-import com.upchiapas.mathenglishquest.domain.dictionary.WordDefinition
-import com.upchiapas.mathenglishquest.domain.dictionary.WordEntry
-import com.upchiapas.mathenglishquest.domain.dictionary.WordMeaning
+import com.upchiapas.mathenglishquest.domain.dictionary.model.TranslatedEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordDefinition
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
+import com.upchiapas.mathenglishquest.domain.dictionary.model.WordMeaning
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
