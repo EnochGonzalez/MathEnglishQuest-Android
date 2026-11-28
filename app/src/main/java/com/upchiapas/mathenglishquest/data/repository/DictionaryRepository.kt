@@ -1,5 +1,6 @@
 package com.upchiapas.mathenglishquest.data.repository
 
+import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryDataSource
 import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryLocalStore
 import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryRemote
 import com.upchiapas.mathenglishquest.domain.dictionary.model.LookupResult
@@ -29,13 +30,13 @@ class DictionaryRepository(
     private val prepareTimeoutMs: Long = 30_000,
     /** Cuánto se espera a que traduzca una palabra o una frase. */
     private val translateTimeoutMs: Long = 10_000
-) {
+) : DictionaryDataSource {
     private val _history = MutableStateFlow(store.loadHistory())
 
     /** Palabras buscadas con éxito, la más reciente primero. */
-    val history: StateFlow<List<String>> = _history.asStateFlow()
+    override val history: StateFlow<List<String>> = _history.asStateFlow()
 
-    suspend fun lookup(rawWord: String): LookupResult {
+    override suspend fun lookup(rawWord: String): LookupResult {
         val word = normalize(rawWord) ?: return LookupResult.InvalidInput
 
         return when (val result = remote.lookup(word)) {
@@ -58,14 +59,14 @@ class DictionaryRepository(
      * Deja el audio de la palabra guardado en el celular y devuelve su ruta (null si la palabra no trae audio
      * o no se pudo descargar). Si ya estaba guardado, no vuelve a descargarlo.
      */
-    suspend fun preparePronunciation(entry: WordEntry): String? {
+    override suspend fun preparePronunciation(entry: WordEntry): String? {
         val url = entry.audioUrl ?: return null
         val cache = pronunciation ?: return null
         return cache.cachedPath(url) ?: cache.download(url)
     }
 
     /** Pide al traductor que se prepare por adelantado (la primera vez baja el idioma, unos 30 MB). */
-    suspend fun warmUpTranslator() {
+    override suspend fun warmUpTranslator() {
         val translator = translator ?: return
         // Con tiempo límite: si la descarga se atora, no deja el traductor bloqueado para todos
         withTimeoutOrNull(prepareTimeoutMs) { translator.prepare() }
@@ -76,7 +77,7 @@ class DictionaryRepository(
      * si no, traduce y lo guarda. Si una frase no se puede traducir se deja en inglés, y en ese caso no se guarda
      * para que se intente completar la próxima vez. Devuelve null si el traductor no está disponible.
      */
-    suspend fun translateToSpanish(query: String, entry: WordEntry): TranslatedEntry? {
+    override suspend fun translateToSpanish(query: String, entry: WordEntry): TranslatedEntry? {
         val key = normalize(query) ?: entry.word.lowercase()
         store.loadTranslation(key)?.let { return it }
 
@@ -105,12 +106,12 @@ class DictionaryRepository(
         return result
     }
 
-    fun removeFromHistory(word: String) {
+    override fun removeFromHistory(word: String) {
         store.removeEntry(word)
         updateHistory(_history.value.filter { it != word })
     }
 
-    fun clearHistory() {
+    override fun clearHistory() {
         _history.value.forEach(store::removeEntry)
         updateHistory(emptyList())
     }

@@ -12,12 +12,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.ui.navigation.Screen
@@ -64,26 +66,41 @@ fun BottomNavBar(
                 .background(colors.line)
         )
 
-        Row(modifier = Modifier.fillMaxWidth()) {
-            items.forEach { item ->
-                val isSelected = currentRoute == item.route
-                val tint = if (isSelected) colors.blueText else colors.mute
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(
+                modifier = Modifier
+                    .widthIn(max = 640.dp)
+                    .fillMaxWidth()
+            ) {
+                items.forEach { item ->
+                    val isSelected = currentRoute == item.route
+                    val tint = if (isSelected) colors.blueText else colors.mute
 
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .clickable { onNavigate(item.route) }
-                        .padding(start = 4.dp, end = 4.dp, top = 10.dp, bottom = 12.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(item.iconRes),
-                        contentDescription = item.title,
-                        tint = tint,
-                        modifier = Modifier.size(21.dp)
-                    )
-                    Text(text = item.title, style = AppText.navLabel, color = tint)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable { onNavigate(item.route) }
+                            .padding(start = 4.dp, end = 4.dp, top = 10.dp, bottom = 12.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(item.iconRes),
+                            contentDescription = item.title,
+                            tint = tint,
+                            modifier = Modifier.size(21.dp)
+                        )
+                        Text(
+                            text = item.title,
+                            style = AppText.navLabel,
+                            color = tint,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }

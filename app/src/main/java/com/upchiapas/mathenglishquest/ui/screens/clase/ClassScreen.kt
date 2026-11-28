@@ -50,6 +50,7 @@ import com.upchiapas.mathenglishquest.domain.clase.ClassRoster
 import com.upchiapas.mathenglishquest.domain.clase.model.RosterOrder
 import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
@@ -77,13 +78,21 @@ fun ClassScreenContent(
 ) {
     val colors = AppTheme.colors
 
-    Column(
+    ResponsiveContainer(
+        maxWidth = 760.dp,
         modifier = Modifier
-            .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp)
-    ) {
+    ) { widthClass ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = widthClass.horizontalPaddingDp().dp,
+                    end = widthClass.horizontalPaddingDp().dp,
+                    top = 20.dp
+                )
+        ) {
         ScreenTitle(iconRes = R.drawable.ic_cap, title = "Mi Clase")
         Spacer(modifier = Modifier.height(15.dp))
 
@@ -192,6 +201,7 @@ fun ClassScreenContent(
                     StudentRow(student = student, onClick = { onOpenStudent(student.id) })
                 }
             }
+        }
         }
     }
 }

@@ -67,6 +67,7 @@ import com.upchiapas.mathenglishquest.ui.components.AnswerButton
 import com.upchiapas.mathenglishquest.ui.components.ChunkyButton
 import com.upchiapas.mathenglishquest.ui.components.EquationCard
 import com.upchiapas.mathenglishquest.ui.components.ModalDialog
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppText
@@ -154,13 +155,21 @@ fun DadoScreenContent(
         }
     }
 
-    Column(
+    ResponsiveContainer(
+        maxWidth = 720.dp,
         modifier = Modifier
-            .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp)
-    ) {
+    ) { widthClass ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = widthClass.horizontalPaddingDp().dp,
+                    end = widthClass.horizontalPaddingDp().dp,
+                    top = 20.dp
+                )
+        ) {
         // ---- Barra superior: título, racha y corazones ----
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -402,6 +411,7 @@ fun DadoScreenContent(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(text = "Tirar Dado", style = AppText.button)
             }
+        }
         }
     }
 }

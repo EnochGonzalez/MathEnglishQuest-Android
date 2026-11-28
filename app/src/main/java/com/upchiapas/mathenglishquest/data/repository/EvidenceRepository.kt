@@ -11,7 +11,7 @@ import com.upchiapas.mathenglishquest.data.local.room.entity.Evidencia
 import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.StorageDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.model.EvidenciaDoc
-import com.upchiapas.mathenglishquest.domain.dado.EvidenceSaver
+import com.upchiapas.mathenglishquest.domain.portfolio.PortfolioDataSource
 import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import com.upchiapas.mathenglishquest.utils.archivos.EvidenceFiles
 import com.upchiapas.mathenglishquest.utils.imagen.ImageCompressor
@@ -40,12 +40,15 @@ class EvidenceRepository(
     private val storage: StorageDataSource,
     private val mirror: UsuarioMirror,
     private val scope: CoroutineScope
-) : EvidenceSaver {
+) : PortfolioDataSource {
 
     private val appContext = context.applicationContext
 
     /** Evidencias ya sincronizadas, para no abrir una escucha por cada consulta de la pantalla. */
     private val uidsSincronizados = ConcurrentHashMap.newKeySet<String>()
+
+    /** Usuarios con una cola de subida offline en curso, evitando envíos duplicados concurrentes. */
+    private val usuariosSubiendoPendientes = ConcurrentHashMap.newKeySet<Int>()
 
     override suspend fun save(
         source: String,
@@ -124,17 +127,68 @@ class EvidenceRepository(
     }
 
     /** Evidencias del usuario con sesión abierta, de la más reciente a la más antigua. */
-    fun observeMine(): Flow<List<EvidenceEntry>> {
+    override fun observeMine(): Flow<List<EvidenceEntry>> {
         val userId = session.userId() ?: return emptyFlow()
         return observeFor(userId)
     }
 
     /** Evidencias de un usuario concreto (el maestro las usa para ver el portafolio de sus estudiantes). */
-    fun observeFor(userId: Int): Flow<List<EvidenceEntry>> {
-        scope.launch { iniciarSincronizacion(userId) }
+    override fun observeFor(userId: Int): Flow<List<EvidenceEntry>> {
+        scope.launch {
+            sincronizarPendientes(userId)
+            iniciarSincronizacion(userId)
+        }
         return evidenciaDao.observarPorUsuario(userId).map { list -> list.map { it.toEntry() } }
     }
-    fun fileFor(entry: EvidenceEntry): File = File(appContext.filesDir, entry.imageFileName)
+
+    override fun fileFor(entry: EvidenceEntry): File = File(appContext.filesDir, entry.imageFileName)
+
+    /** Reintenta subir en segundo plano las evidencias guardadas sin internet del usuario actual. */
+    override fun syncPending() {
+        val userId = session.userId() ?: return
+        scope.launch { sincronizarPendientes(userId) }
+    }
+
+    /**
+     * Reintenta subir evidencias locales que quedaron con `firebaseId == null` (por ejemplo al guardar sin internet).
+     * Si vuelve a fallar la red, se detiene limpiamente y reintentará en la siguiente apertura.
+     */
+    private suspend fun sincronizarPendientes(userId: Int) {
+        if (!usuariosSubiendoPendientes.add(userId)) return
+        try {
+            val usuario = usuarioDao.buscarPorId(userId) ?: return
+            val uid = usuario.firebaseUid ?: return
+            val claseId = usuario.claseId ?: return
+            val pendientes = evidenciaDao.buscarPendientesPorUsuario(userId)
+            for (pendiente in pendientes) {
+                val file = File(appContext.filesDir, pendiente.rutaImagen)
+                if (!file.exists()) continue
+                try {
+                    val storagePath = storage.subirEvidencia(uid, file, "${pendiente.fecha}.jpg")
+                    val firebaseId = firestore.guardarEvidencia(
+                        claseId,
+                        EvidenciaDoc(
+                            uid = uid,
+                            claseId = claseId,
+                            rutaStorage = storagePath,
+                            fecha = Timestamp(pendiente.fecha / 1000, 0),
+                            dificultad = pendiente.dificultad,
+                            categorias = pendiente.categorias,
+                            ejercicio = pendiente.ejercicio
+                        )
+                    )
+                    firestore.registrarEvidenciaEnPerfil(uid, pendiente.fecha)
+                    mirror.registrarEvidenciaLocal(uid, pendiente.fecha)
+                    evidenciaDao.actualizar(pendiente.copy(firebaseId = firebaseId, storagePath = storagePath))
+                } catch (e: Exception) {
+                    Log.w(TAG, "Reintento offline detenido para evidencia ${pendiente.id}: ${e.message}")
+                    break
+                }
+            }
+        } finally {
+            usuariosSubiendoPendientes.remove(userId)
+        }
+    }
 
     /**
      * Escucha las evidencias de la clase y las copia a Room, descargando las fotos que falten.

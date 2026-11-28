@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.upchiapas.mathenglishquest.data.model.UserRole
 import com.upchiapas.mathenglishquest.data.repository.DadoProgressRepository
 import com.upchiapas.mathenglishquest.di.AppContainer
+import com.upchiapas.mathenglishquest.di.AppDependencies
 import com.upchiapas.mathenglishquest.ui.screens.auth.login.LoginViewModel
 import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterStudentViewModel
 import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterTeacherViewModel
@@ -19,7 +20,7 @@ import com.upchiapas.mathenglishquest.ui.screens.portfolio.PortfolioViewModel
 import com.upchiapas.mathenglishquest.ui.screens.splash.SplashViewModel
 
 /** Crea los ViewModels que necesitan repositorios (los que no, se crean con viewModel() normal). */
-class AppViewModelFactory(private val container: AppContainer) : ViewModelProvider.Factory {
+class AppViewModelFactory(private val container: AppDependencies) : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

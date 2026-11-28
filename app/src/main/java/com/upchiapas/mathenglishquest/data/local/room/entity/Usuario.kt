@@ -6,7 +6,11 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "usuarios",
-    indices = [Index(value = ["correo"], unique = true)]
+    indices = [
+        Index(value = ["correo"], unique = true),
+        Index(value = ["claseId"], name = "index_usuarios_claseId"),
+        Index(value = ["firebaseUid"], name = "index_usuarios_firebaseUid")
+    ]
 )
 data class Usuario(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,

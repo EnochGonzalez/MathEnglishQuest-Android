@@ -2,8 +2,10 @@ package com.upchiapas.mathenglishquest.ui.screens.home
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,16 +28,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.data.model.UserRole
-import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.UserTopHeader
 import com.upchiapas.mathenglishquest.ui.navigation.Screen
+import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
 import com.upchiapas.mathenglishquest.utils.rememberAppVersion
 
@@ -77,54 +81,9 @@ fun HomeScreenContent(
     val colors = AppTheme.colors
     val appVersion = rememberAppVersion()
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-    ) {
-        UserTopHeader(userName = uiState.userName, role = uiState.role, onLogoutClick = onLogout)
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-        ) {
-            // .home-hero
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(colors.inverseBg)
-                    .padding(20.dp)
-            ) {
-                Column {
-                    Text(
-                        text = stringResource(R.string.home_mision_caption),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color(0xFF93C5FD)
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = uiState.missionTitle.asString(),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = colors.onInverse
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = uiState.missionSubtitle.asString(),
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        lineHeight = 19.sp,
-                        color = colors.onInverse.copy(alpha = 0.85f)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
+    // Lista declarativa de módulos: agregar un módulo nuevo no requiere duplicar código de layout
+    val modules: List<@Composable () -> Unit> = buildList {
+        add {
             ModuleCard(
                 title = stringResource(R.string.module_dado_title),
                 description = stringResource(R.string.module_dado_desc),
@@ -133,9 +92,8 @@ fun HomeScreenContent(
                 iconColor = colors.purpleSoftText,
                 onClick = onNavigateToDado
             )
-
-            Spacer(modifier = Modifier.height(7.dp))
-
+        }
+        add {
             ModuleCard(
                 title = stringResource(R.string.module_numeros_title),
                 description = stringResource(R.string.module_numeros_desc),
@@ -144,9 +102,8 @@ fun HomeScreenContent(
                 iconColor = colors.greenSoftText,
                 onClick = onNavigateToNumeros
             )
-
-            Spacer(modifier = Modifier.height(7.dp))
-
+        }
+        add {
             ModuleCard(
                 title = stringResource(R.string.module_frases_title),
                 description = stringResource(R.string.module_frases_desc),
@@ -155,9 +112,8 @@ fun HomeScreenContent(
                 iconColor = colors.redSoftText,
                 onClick = onNavigateToFrases
             )
-
-            Spacer(modifier = Modifier.height(7.dp))
-
+        }
+        add {
             ModuleCard(
                 title = stringResource(R.string.module_diccionario_title),
                 description = stringResource(R.string.module_diccionario_desc),
@@ -166,11 +122,9 @@ fun HomeScreenContent(
                 iconColor = colors.blueSoftText,
                 onClick = onNavigateToDiccionario
             )
-
-            // Solo estudiantes con cuenta
-            if (uiState.role == UserRole.ESTUDIANTE) {
-                Spacer(modifier = Modifier.height(7.dp))
-
+        }
+        if (uiState.role == UserRole.ESTUDIANTE) {
+            add {
                 ModuleCard(
                     title = stringResource(R.string.module_portfolio_title),
                     description = stringResource(R.string.module_portfolio_desc),
@@ -180,11 +134,9 @@ fun HomeScreenContent(
                     onClick = onNavigateToPortfolio
                 )
             }
-
-            // Solo maestros
-            if (uiState.role == UserRole.MAESTRO) {
-                Spacer(modifier = Modifier.height(7.dp))
-
+        }
+        if (uiState.role == UserRole.MAESTRO) {
+            add {
                 ModuleCard(
                     title = stringResource(R.string.module_clase_title),
                     description = stringResource(R.string.module_clase_desc),
@@ -194,20 +146,96 @@ fun HomeScreenContent(
                     onClick = onNavigateToClase
                 )
             }
+        }
+    }
 
-            // Versión de la app, al final de la lista
-            if (appVersion.isNotBlank()) {
-                Spacer(modifier = Modifier.height(18.dp))
-                Text(
-                    text = stringResource(R.string.app_version_label, appVersion),
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.mute,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.background)
+    ) {
+        UserTopHeader(userName = uiState.userName, role = uiState.role, onLogoutClick = onLogout)
+
+        ResponsiveContainer(maxWidth = 760.dp) { widthClass ->
+            val columns = widthClass.moduleColumns()
+            val horizontalPadding = widthClass.horizontalPaddingDp().dp
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = horizontalPadding)
+            ) {
+                // .home-hero
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(colors.inverseBg)
+                        .padding(20.dp)
+                ) {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.home_mision_caption),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color(0xFF93C5FD)
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = uiState.missionTitle.asString(),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = colors.onInverse
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = uiState.missionSubtitle.asString(),
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            lineHeight = 19.sp,
+                            color = colors.onInverse.copy(alpha = 0.85f)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Distribución elástica: 1 columna en teléfono vertical, 2 columnas en tablet u horizontal
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    modules.chunked(columns).forEach { rowItems ->
+                        if (columns == 1) {
+                            rowItems.first()()
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                rowItems.forEach { card ->
+                                    Box(modifier = Modifier.weight(1f)) { card() }
+                                }
+                                if (rowItems.size < columns) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Versión de la app, al final de la lista
+                if (appVersion.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(18.dp))
+                    Text(
+                        text = stringResource(R.string.app_version_label, appVersion),
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.mute,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
@@ -246,13 +274,17 @@ private fun ModuleCard(
                 text = title,
                 fontSize = 14.5.sp,
                 fontWeight = FontWeight.ExtraBold,
-                color = colors.ink
+                color = colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = description,
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.mute
+                color = colors.mute,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

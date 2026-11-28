@@ -67,3 +67,16 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
         db.execSQL("ALTER TABLE `usuarios` ADD COLUMN `ultimaEvidencia` INTEGER")
     }
 }
+
+/**
+ * Versión 6 -> 7: agrega índices en columnas de búsqueda frecuente (`claseId`, `firebaseUid`,
+ * `firebaseId` y `(usuarioId, fecha)`) para mantener consultas rápidas al escalar usuarios y evidencias.
+ */
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_usuarios_claseId` ON `usuarios` (`claseId`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_usuarios_firebaseUid` ON `usuarios` (`firebaseUid`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_evidencias_firebaseId` ON `evidencias` (`firebaseId`)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_evidencias_usuarioId_fecha` ON `evidencias` (`usuarioId`, `fecha`)")
+    }
+}

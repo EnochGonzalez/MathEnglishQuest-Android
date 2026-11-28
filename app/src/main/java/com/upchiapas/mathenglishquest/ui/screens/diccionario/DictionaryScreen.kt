@@ -52,6 +52,7 @@ import com.upchiapas.mathenglishquest.domain.dictionary.model.TranslatedEntry
 import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
 import com.upchiapas.mathenglishquest.ui.components.ChunkyButton
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppText
@@ -107,13 +108,21 @@ fun DictionaryScreenContent(
     val colors = AppTheme.colors
     val focusManager = LocalFocusManager.current
 
-    Column(
+    ResponsiveContainer(
+        maxWidth = 760.dp,
         modifier = Modifier
-            .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp)
-    ) {
+    ) { widthClass ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = widthClass.horizontalPaddingDp().dp,
+                    end = widthClass.horizontalPaddingDp().dp,
+                    top = 20.dp
+                )
+        ) {
         ScreenTitle(iconRes = R.drawable.ic_book, title = stringResource(R.string.dictionary_title))
         Spacer(modifier = Modifier.height(12.dp))
         Text(
@@ -242,6 +251,7 @@ fun DictionaryScreenContent(
                     onRemove = { onHistoryWordRemoved(word) }
                 )
             }
+        }
         }
     }
 }

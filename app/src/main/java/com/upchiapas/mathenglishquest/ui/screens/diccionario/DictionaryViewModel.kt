@@ -4,7 +4,7 @@ import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.DictionarySta
 import com.upchiapas.mathenglishquest.ui.screens.diccionario.model.TranslationStatus
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.upchiapas.mathenglishquest.data.repository.DictionaryRepository
+import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryDataSource
 import com.upchiapas.mathenglishquest.domain.dictionary.model.LookupResult
 import com.upchiapas.mathenglishquest.domain.dictionary.model.WordEntry
 import kotlinx.coroutines.Job
@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 
 /** Une la pantalla del diccionario con el repositorio: recibe lo que escribe el usuario y publica el estado. */
 class DictionaryViewModel(
-    private val repository: DictionaryRepository
+    private val repository: DictionaryDataSource
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DictionaryUiState(history = repository.history.value))

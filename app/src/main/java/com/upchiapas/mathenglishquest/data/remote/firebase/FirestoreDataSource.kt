@@ -59,10 +59,14 @@ class FirestoreDataSource(
         usuarios().document(uid).update(campos).awaitTask()
     }
 
-    /** Estudiantes de una clase, en tiempo real. Se ordena en memoria para no exigir índices compuestos. */
-    fun observarEstudiantes(claseId: String): Flow<List<UsuarioDoc>> = callbackFlow {
+    /** Estudiantes de una clase, en tiempo real, con límite defensivo para escalar clases grandes. */
+    fun observarEstudiantes(
+        claseId: String,
+        limit: Long = DEFAULT_CLASS_LIMIT
+    ): Flow<List<UsuarioDoc>> = callbackFlow {
         val registro = usuarios()
             .whereEqualTo(FirestoreSchema.Usuario.CLASE_ID, claseId)
+            .limit(limit)
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
                     close(error)
@@ -102,13 +106,18 @@ class FirestoreDataSource(
         evidencias(claseId).add(evidencia.toMap()).awaitTask().id
 
     /**
-     * Evidencias de una clase, en tiempo real.
+     * Evidencias de una clase, en tiempo real, con límite defensivo para evitar lecturas sin cota.
      * Con [uid] se filtra a un solo estudiante (portafolio propio o el que mira el maestro);
      * sin [uid] llegan las de toda la clase.
      */
-    fun observarEvidencias(claseId: String, uid: String? = null): Flow<List<EvidenciaDoc>> = callbackFlow {
+    fun observarEvidencias(
+        claseId: String,
+        uid: String? = null,
+        limit: Long = DEFAULT_EVIDENCE_LIMIT
+    ): Flow<List<EvidenciaDoc>> = callbackFlow {
         var consulta: Query = evidencias(claseId)
         if (uid != null) consulta = consulta.whereEqualTo(FirestoreSchema.Evidencia.UID, uid)
+        consulta = consulta.limit(limit)
 
         val registro = consulta.addSnapshotListener { snapshot, error ->
             if (error != null) {
@@ -148,5 +157,10 @@ class FirestoreDataSource(
 
     suspend fun guardarProgreso(uid: String, doc: ProgresoDoc) {
         progreso().document(uid).set(doc.toMap()).awaitTask()
+    }
+
+    companion object {
+        const val DEFAULT_CLASS_LIMIT = 200L
+        const val DEFAULT_EVIDENCE_LIMIT = 200L
     }
 }

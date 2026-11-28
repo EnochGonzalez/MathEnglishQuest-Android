@@ -12,32 +12,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.upchiapas.mathenglishquest.data.model.UserRole
 import com.upchiapas.mathenglishquest.ui.MainViewModel
 import com.upchiapas.mathenglishquest.ui.components.BottomNavBar
 import com.upchiapas.mathenglishquest.ui.components.BottomNavItem
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
-import com.upchiapas.mathenglishquest.ui.screens.auth.login.LoginScreen
-import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterRoleScreen
-import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterStudentScreen
-import com.upchiapas.mathenglishquest.ui.screens.auth.registro.RegisterTeacherScreen
-import com.upchiapas.mathenglishquest.ui.screens.auth.registro.TeacherCodeScreen
-import com.upchiapas.mathenglishquest.ui.screens.clase.ClassScreen
-import com.upchiapas.mathenglishquest.ui.screens.dado.DadoScreen
-import com.upchiapas.mathenglishquest.ui.screens.diccionario.DictionaryScreen
-import com.upchiapas.mathenglishquest.ui.screens.frases.FrasesScreen
-import com.upchiapas.mathenglishquest.ui.screens.home.HomeScreen
-import com.upchiapas.mathenglishquest.ui.screens.numeros.NumerosScreen
-import com.upchiapas.mathenglishquest.ui.screens.portfolio.PortfolioScreen
-import com.upchiapas.mathenglishquest.ui.screens.portfolio.StudentPortfolioScreen
-import com.upchiapas.mathenglishquest.ui.screens.splash.model.SplashDestination
-import com.upchiapas.mathenglishquest.ui.screens.splash.SplashScreen
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
 
 /** La barra inferior solo aparece en los módulos, nunca en la pantalla de carga ni en el login. */
@@ -91,9 +73,8 @@ fun AppNavigation() {
                     onNavigate = { targetRoute ->
                         if (targetRoute != currentRoute) {
                             navController.navigate(targetRoute) {
-                                // Sin saveState/restoreState: cada módulo arranca limpio al entrar (como las páginas del prototipo)
-                                // y así un usuario nuevo nunca recibe el estado en memoria del anterior. El progreso
-                                // importante (vidas, racha, nivel) se guarda aparte, por usuario.
+                                // Sin saveState/restoreState: cada módulo arranca limpio al entrar
+                                // y así un usuario nuevo nunca recibe el estado en memoria del anterior.
                                 popUpTo(Screen.Home.route)
                                 launchSingleTop = true
                             }
@@ -108,74 +89,11 @@ fun AppNavigation() {
             startDestination = Screen.Splash.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.Splash.route) {
-                SplashScreen(
-                    onFinished = { destination ->
-                        val target = if (destination == SplashDestination.HOME) Screen.Home else Screen.Login
-                        navController.navigate(target.route) {
-                            popUpTo(Screen.Splash.route) { inclusive = true }
-                        }
-                    }
-                )
-            }
-
-            composable(Screen.Login.route) {
-                LoginScreen(
-                    onLoginSuccess = { navController.goHomeClearingAuth() },
-                    onCreateAccount = { navController.navigate(Screen.RegisterRole.route) }
-                )
-            }
-            composable(Screen.RegisterRole.route) {
-                RegisterRoleScreen(
-                    onStudent = { navController.navigate(Screen.RegisterStudent.route) },
-                    onTeacher = { navController.navigate(Screen.RegisterTeacher.route) },
-                    onBack = { navController.popBackStack() }
-                )
-            }
-            composable(Screen.RegisterStudent.route) {
-                RegisterStudentScreen(
-                    onSuccess = { navController.goHomeClearingAuth() },
-                    onBack = { navController.popBackStack() }
-                )
-            }
-            composable(Screen.RegisterTeacher.route) {
-                RegisterTeacherScreen(
-                    onSuccess = { code ->
-                        navController.navigate(Screen.TeacherCode.createRoute(code)) {
-                            // Saca del historial el formulario y la elección de rol
-                            popUpTo(Screen.RegisterRole.route) { inclusive = true }
-                        }
-                    },
-                    onBack = { navController.popBackStack() }
-                )
-            }
-            composable(
-                route = Screen.TeacherCode.route,
-                arguments = listOf(navArgument(Screen.TeacherCode.ARG_CODE) { type = NavType.StringType })
-            ) { backStackEntry ->
-                val code = backStackEntry.arguments?.getString(Screen.TeacherCode.ARG_CODE).orEmpty()
-                TeacherCodeScreen(
-                    classCode = code,
-                    onContinue = { navController.goHomeClearingAuth() }
-                )
-            }
-
-            composable(Screen.Home.route) { HomeScreen(navController) }
-            composable(Screen.Dado.route) { DadoScreen() }
-            composable(Screen.Numeros.route) { NumerosScreen() }
-            composable(Screen.Frases.route) { FrasesScreen() }
-            composable(Screen.Portfolio.route) { PortfolioScreen() }
-            composable(Screen.Diccionario.route) { DictionaryScreen() }
-            composable(Screen.Clase.route) {
-                ClassScreen(onOpenStudent = { id -> navController.navigate(Screen.ClaseStudent.createRoute(id)) })
-            }
-            composable(
-                route = Screen.ClaseStudent.route,
-                arguments = listOf(navArgument(Screen.ClaseStudent.ARG_STUDENT_ID) { type = NavType.IntType })
-            ) { backStackEntry ->
-                val studentId = backStackEntry.arguments?.getInt(Screen.ClaseStudent.ARG_STUDENT_ID) ?: -1
-                StudentPortfolioScreen(studentId = studentId, onBack = { navController.popBackStack() })
-            }
+            authNavGraph(
+                navController = navController,
+                onAuthenticated = { navController.goHomeClearingAuth() }
+            )
+            mainNavGraph(navController = navController)
         }
     }
 }

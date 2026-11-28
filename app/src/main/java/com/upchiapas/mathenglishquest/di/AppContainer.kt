@@ -17,6 +17,11 @@ import com.upchiapas.mathenglishquest.data.repository.DadoProgressRepository
 import com.upchiapas.mathenglishquest.data.repository.DictionaryRepository
 import com.upchiapas.mathenglishquest.data.repository.EvidenceRepository
 import com.upchiapas.mathenglishquest.data.repository.UsuarioMirror
+import com.upchiapas.mathenglishquest.domain.auth.AuthDataSource
+import com.upchiapas.mathenglishquest.domain.clase.ClassDataSource
+import com.upchiapas.mathenglishquest.domain.dado.DadoProgressStore
+import com.upchiapas.mathenglishquest.domain.dictionary.DictionaryDataSource
+import com.upchiapas.mathenglishquest.domain.portfolio.PortfolioDataSource
 import com.upchiapas.mathenglishquest.utils.audio.TextToSpeechHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,9 +29,9 @@ import kotlinx.coroutines.SupervisorJob
 
 /**
  * Crea y comparte los objetos de la app (base de datos, sesión, Firebase, repositorios).
- * Es una "inyección de dependencias" a mano: sencilla y sin librerías extra.
+ * Implementa [AppDependencies] para desacoplar las pantallas/ViewModels de las implementaciones concretas.
  */
-class AppContainer(context: Context) {
+class AppContainer(context: Context) : AppDependencies {
     private val database = DatabaseProvider.getDatabase(context)
     private val sessionManager = SessionManager(context)
 
@@ -42,15 +47,16 @@ class AppContainer(context: Context) {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     // ---------- Repositorios ----------
-    val authRepository = AuthRepository(
+    override val authRepository: AuthDataSource = AuthRepository(
         usuarioDao = database.usuarioDao(),
         session = sessionManager,
         firebaseAuth = firebaseAuth,
         firestore = firestore,
         mirror = usuarioMirror
     )
-    val dadoProgressRepository = DadoProgressRepository(context, firebaseAuth, firestore, appScope)
-    val evidenceRepository = EvidenceRepository(
+    override val dadoProgressRepository: DadoProgressStore =
+        DadoProgressRepository(context, firebaseAuth, firestore, appScope)
+    override val evidenceRepository: PortfolioDataSource = EvidenceRepository(
         context = context,
         evidenciaDao = database.evidenciaDao(),
         usuarioDao = database.usuarioDao(),
@@ -60,7 +66,7 @@ class AppContainer(context: Context) {
         mirror = usuarioMirror,
         scope = appScope
     )
-    val classRepository = ClassRepository(
+    override val classRepository: ClassDataSource = ClassRepository(
         usuarioDao = database.usuarioDao(),
         session = sessionManager,
         evidenceRepository = evidenceRepository,
@@ -70,11 +76,11 @@ class AppContainer(context: Context) {
     )
 
     /** Voz en inglés compartida por todos los módulos: arranca con la app, no al primer toque. */
-    val textToSpeech = TextToSpeechHelper(context)
+    override val textToSpeech = TextToSpeechHelper(context)
 
     // API externa del diccionario (Retrofit) + copia local de lo ya buscado para verlo sin internet,
     // audio de pronunciación guardado en el celular y traducción al español dentro del celular (ML Kit)
-    val dictionaryRepository = DictionaryRepository(
+    override val dictionaryRepository: DictionaryDataSource = DictionaryRepository(
         remote = RetrofitDictionaryRemote(DictionaryClient.createApi()),
         store = DictionaryPrefsStore(context),
         pronunciation = PronunciationFileCache(context, DictionaryClient.httpClient),

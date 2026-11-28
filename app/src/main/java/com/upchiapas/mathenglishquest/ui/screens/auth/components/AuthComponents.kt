@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -63,20 +64,27 @@ fun AuthError.message(): String = when (this) {
     AuthError.DESCONOCIDO -> "Ocurrió un error. Inténtalo de nuevo."
 }
 
-/** Contenedor de todas las pantallas de login/registro (.page-content con padding-top 34px). */
+/** Contenedor elástico de las pantallas de login/registro: centrado y acotado en tablets/horizontal. */
 @Composable
 fun AuthScreenContainer(content: @Composable ColumnScope.() -> Unit) {
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.background)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 34.dp, bottom = 20.dp),
-        content = content
-    )
+            .imePadding(),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 520.dp)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, top = 34.dp, bottom = 20.dp),
+            content = content
+        )
+    }
 }
 
 /** .auth-hero: logo opcional + título centrado. */

@@ -7,6 +7,7 @@ import com.upchiapas.mathenglishquest.data.model.UserRole
 import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
 import com.upchiapas.mathenglishquest.domain.clase.ClassDataSource
 import com.upchiapas.mathenglishquest.domain.clase.model.StudentSummary
+import com.upchiapas.mathenglishquest.domain.portfolio.PortfolioDataSource
 import com.upchiapas.mathenglishquest.domain.portfolio.model.EvidenceEntry
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -27,7 +28,7 @@ import kotlinx.coroutines.launch
 class ClassRepository(
     private val usuarioDao: UsuarioDao,
     private val session: SessionManager,
-    private val evidenceRepository: EvidenceRepository,
+    private val evidenceRepository: PortfolioDataSource,
     private val firestore: FirestoreDataSource,
     private val mirror: UsuarioMirror,
     private val scope: CoroutineScope

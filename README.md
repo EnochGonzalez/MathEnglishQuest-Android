@@ -56,9 +56,16 @@ Pantalla (Compose)  ──eventos──▶  ViewModel  ──▶  Repository  �
 ```
 
 Las pantallas solo dibujan un `UiState` y envían eventos; **no** hacen peticiones HTTP, consultas SQL ni acceden a archivos.
-Los ViewModels coordinan con corrutinas y `StateFlow`. Los repositorios deciden de dónde sale cada dato y lo convierten
-a modelos propios. Las dependencias se entregan desde un contenedor central (`AppContainer`) y una fábrica de ViewModels
-(`AppViewModelFactory`), sin crear servicios dentro de las pantallas.
+Los ViewModels coordinan con corrutinas y `StateFlow` y dependen de **contratos de dominio** (`AuthDataSource`, `ClassDataSource`,
+`DictionaryDataSource`, `PortfolioDataSource`, `DadoProgressStore`), no de implementaciones concretas. Las dependencias se entregan
+desde el contrato central (`AppDependencies` / `AppContainer`) y las fábricas de ViewModels, y la navegación se divide en subgrafos
+(`AuthNavGraph` y `MainNavGraph`) para escalar con nuevos módulos sin acoplamiento.
+
+### Elasticidad y escalabilidad
+
+- **UI elástica / adaptativa:** `WindowWidthClass` (`COMPACT`, `MEDIUM`, `EXPANDED`) y `ResponsiveContainer` centran y acotan el ancho en tablets y modo horizontal; `HomeScreen` pasa de 1 a 2 columnas; `PortfolioScreen` y `NumerosScreen` usan `GridCells.Adaptive`; `BottomNavBar` y `ModalDialog` se ajustan a pantallas anchas y fuentes grandes.
+- **Resiliencia y recursos acotados:** caché LRU en memoria para miniaturas (`BitmapLoader`, 12.5 % de RAM), poda LRU en disco para audios de pronunciación (`PronunciationFileCache`, máx. 60 archivos / 20 MB), reintento automático de evidencias guardadas sin conexión (`EvidenceRepository.syncPending`), límites defensivos en Firestore y `retryOnConnectionFailure` + pool de conexiones en OkHttp.
+- **Escalabilidad en base de datos local:** Room versión 7 con migración no destructiva `MIGRATION_6_7` e índices en `claseId`, `firebaseUid`, `firebaseId` y `(usuarioId, fecha)`.
 
 ```
 app/src/main/java/com/upchiapas/mathenglishquest/

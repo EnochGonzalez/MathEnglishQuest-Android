@@ -3,7 +3,7 @@ package com.upchiapas.mathenglishquest.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.data.model.UserRole
-import com.upchiapas.mathenglishquest.data.repository.AuthRepository
+import com.upchiapas.mathenglishquest.domain.auth.AuthDataSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 /** Sabe quién tiene la sesión abierta para que la barra inferior muestre los íconos que le tocan. */
 class MainViewModel(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthDataSource
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(MainUiState())
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()

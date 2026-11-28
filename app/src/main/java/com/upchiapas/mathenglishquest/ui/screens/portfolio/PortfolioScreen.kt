@@ -47,6 +47,7 @@ import com.upchiapas.mathenglishquest.domain.portfolio.PortfolioGrouping
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
 import com.upchiapas.mathenglishquest.ui.components.EvidenceImage
 import com.upchiapas.mathenglishquest.ui.components.ModalDialog
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.rememberAppViewModelFactory
 import com.upchiapas.mathenglishquest.ui.theme.AppText
@@ -131,13 +132,17 @@ fun PortfolioScreenContent(
         }
     }
 
-    Column(
+    ResponsiveContainer(
+        maxWidth = 840.dp,
         modifier = Modifier
-            .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp)
-    ) {
+    ) { widthClass ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(start = widthClass.horizontalPaddingDp().dp, end = widthClass.horizontalPaddingDp().dp, top = 20.dp)
+        ) {
         if (onBack != null) {
             Text(
                 text = "← Volver al panel",
@@ -169,7 +174,7 @@ fun PortfolioScreenContent(
             state.groups.isEmpty() -> CenteredMessage("No hay evidencias con esta dificultad.")
 
             else -> LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 152.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(7.dp),
                 contentPadding = PaddingValues(bottom = 16.dp),
@@ -194,6 +199,7 @@ fun PortfolioScreenContent(
                     }
                 }
             }
+        }
         }
     }
 }

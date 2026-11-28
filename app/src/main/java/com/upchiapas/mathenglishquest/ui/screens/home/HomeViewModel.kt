@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.data.model.UserRole
-import com.upchiapas.mathenglishquest.data.repository.AuthRepository
+import com.upchiapas.mathenglishquest.domain.auth.AuthDataSource
 import com.upchiapas.mathenglishquest.ui.util.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthDataSource
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()

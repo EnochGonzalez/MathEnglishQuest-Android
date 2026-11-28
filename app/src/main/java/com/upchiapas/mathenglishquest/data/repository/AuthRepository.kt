@@ -18,6 +18,7 @@ import com.upchiapas.mathenglishquest.data.remote.firebase.FirebaseAuthDataSourc
 import com.upchiapas.mathenglishquest.data.remote.firebase.FirestoreDataSource
 import com.upchiapas.mathenglishquest.data.remote.firebase.model.ClaseDoc
 import com.upchiapas.mathenglishquest.data.remote.firebase.model.UsuarioDoc
+import com.upchiapas.mathenglishquest.domain.auth.AuthDataSource
 import kotlin.random.Random
 
 /**
@@ -33,14 +34,14 @@ class AuthRepository(
     private val firebaseAuth: FirebaseAuthDataSource,
     private val firestore: FirestoreDataSource,
     private val mirror: UsuarioMirror
-) {
+) : AuthDataSource {
 
     // ---------- Sesión ----------
 
     /** True si hay un invitado, o una cuenta que todavía existe en Firestore. */
-    suspend fun hasValidSession(): Boolean = currentUser() != null
+    override suspend fun hasValidSession(): Boolean = currentUser() != null
 
-    suspend fun currentUser(): SessionUser? {
+    override suspend fun currentUser(): SessionUser? {
         if (session.isGuest()) {
             return SessionUser(name = "Invitado", role = UserRole.INVITADO, email = null, classCode = null)
         }
@@ -58,19 +59,19 @@ class AuthRepository(
         return perfil.toSessionUser()
     }
 
-    fun continueAsGuest() {
+    override fun continueAsGuest() {
         firebaseAuth.cerrarSesion()
         session.saveGuest()
     }
 
-    fun logout() {
+    override fun logout() {
         firebaseAuth.cerrarSesion()
         session.clear()
     }
 
     // ---------- Login ----------
 
-    suspend fun login(email: String, password: String): AuthResult {
+    override suspend fun login(email: String, password: String): AuthResult {
         val correo = email.trim().lowercase()
         if (correo.isEmpty() || password.isEmpty()) return AuthResult.Failure(AuthError.CAMPOS_VACIOS)
 
@@ -95,7 +96,7 @@ class AuthRepository(
 
     // ---------- Registro ----------
 
-    suspend fun registerStudent(name: String, email: String, password: String, classCode: String): AuthResult {
+    override suspend fun registerStudent(name: String, email: String, password: String, classCode: String): AuthResult {
         val nombre = name.trim()
         val correo = email.trim().lowercase()
         val codigo = classCode.trim().uppercase()
@@ -137,7 +138,7 @@ class AuthRepository(
         }
     }
 
-    suspend fun registerTeacher(name: String, email: String, password: String): AuthResult {
+    override suspend fun registerTeacher(name: String, email: String, password: String): AuthResult {
         val nombre = name.trim()
         val correo = email.trim().lowercase()
 

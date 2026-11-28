@@ -22,4 +22,8 @@ interface EvidenciaDao {
     /** Se usa al sincronizar: evita duplicar una foto que ya vino de la nube. */
     @Query("SELECT * FROM evidencias WHERE firebaseId = :firebaseId LIMIT 1")
     suspend fun buscarPorFirebaseId(firebaseId: String): Evidencia?
+
+    /** Fotos guardadas sin conexión pendientes de subirse a Firebase (de la más antigua a la más reciente). */
+    @Query("SELECT * FROM evidencias WHERE usuarioId = :usuarioId AND firebaseId IS NULL ORDER BY fecha ASC")
+    suspend fun buscarPendientesPorUsuario(usuarioId: Int): List<Evidencia>
 }

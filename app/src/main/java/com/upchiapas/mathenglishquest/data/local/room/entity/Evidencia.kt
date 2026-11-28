@@ -7,7 +7,11 @@ import androidx.room.PrimaryKey
 /** Foto del procedimiento de un ejercicio, guardada en el portafolio del estudiante. */
 @Entity(
     tableName = "evidencias",
-    indices = [Index(value = ["usuarioId"])]
+    indices = [
+        Index(value = ["usuarioId"]),
+        Index(value = ["firebaseId"], name = "index_evidencias_firebaseId"),
+        Index(value = ["usuarioId", "fecha"], name = "index_evidencias_usuarioId_fecha")
+    ]
 )
 data class Evidencia(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,

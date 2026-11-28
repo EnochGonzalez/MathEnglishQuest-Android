@@ -46,6 +46,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.ui.components.ChunkyButton
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.theme.AppText
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
@@ -121,14 +122,18 @@ fun FrasesScreenContent(
         )
     }
 
-    Column(
+    ResponsiveContainer(
+        maxWidth = 720.dp,
         modifier = Modifier
-            .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(20.dp)
-            .verticalScroll(rememberScrollState())
-    ) {
+    ) { widthClass ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = widthClass.horizontalPaddingDp().dp, vertical = 20.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
         ScreenTitle(iconRes = R.drawable.ic_chat, title = stringResource(R.string.frases_title))
 
         Spacer(modifier = Modifier.height(15.dp))
@@ -269,6 +274,7 @@ fun FrasesScreenContent(
         }
 
         Spacer(modifier = Modifier.height(24.dp))
+        }
     }
 }
 

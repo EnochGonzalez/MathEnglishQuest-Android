@@ -35,11 +35,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upchiapas.mathenglishquest.R
 import com.upchiapas.mathenglishquest.ui.components.ChunkyCard
+import com.upchiapas.mathenglishquest.ui.components.ResponsiveContainer
 import com.upchiapas.mathenglishquest.ui.components.ScreenTitle
 import com.upchiapas.mathenglishquest.ui.theme.AppText
 import com.upchiapas.mathenglishquest.ui.theme.AppTheme
@@ -74,13 +76,21 @@ fun NumerosScreenContent(
 ) {
     val colors = AppTheme.colors
 
-    Column(
+    ResponsiveContainer(
+        maxWidth = 840.dp,
         modifier = Modifier
-            .fillMaxSize()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(top = 20.dp, start = 20.dp, end = 20.dp)
-    ) {
+    ) { widthClass ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    top = 20.dp,
+                    start = widthClass.horizontalPaddingDp().dp,
+                    end = widthClass.horizontalPaddingDp().dp
+                )
+        ) {
         ScreenTitle(iconRes = R.drawable.ic_letters, title = stringResource(R.string.numeros_title))
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -119,6 +129,7 @@ fun NumerosScreenContent(
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.ExtraBold,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         color = if (isSelected) colors.onInverse else colors.mute
                     )
                 }
@@ -169,9 +180,9 @@ fun NumerosScreenContent(
             }
         }
 
-        // .card-grid (3 columnas)
+        // Grid elástico: 3 columnas en teléfono, más columnas automáticamente en tablet u horizontal
         LazyVerticalGrid(
-            columns = GridCells.Fixed(3),
+            columns = GridCells.Adaptive(minSize = 96.dp),
             horizontalArrangement = Arrangement.spacedBy(9.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             contentPadding = PaddingValues(bottom = 16.dp),
@@ -183,6 +194,7 @@ fun NumerosScreenContent(
                     onClick = { onNumberCardClick(item) }
                 )
             }
+        }
         }
     }
 }

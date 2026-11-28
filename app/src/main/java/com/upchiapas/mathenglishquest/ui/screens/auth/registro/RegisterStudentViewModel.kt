@@ -3,7 +3,7 @@ package com.upchiapas.mathenglishquest.ui.screens.auth.registro
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.upchiapas.mathenglishquest.data.model.AuthResult
-import com.upchiapas.mathenglishquest.data.repository.AuthRepository
+import com.upchiapas.mathenglishquest.domain.auth.AuthDataSource
 import com.upchiapas.mathenglishquest.integration.qr.ClassQrPayload
 import com.upchiapas.mathenglishquest.ui.screens.auth.registro.model.QrMessage
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class RegisterStudentViewModel(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthDataSource
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(RegisterStudentUiState())
     val uiState: StateFlow<RegisterStudentUiState> = _uiState.asStateFlow()
